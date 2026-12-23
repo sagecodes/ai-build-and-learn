@@ -32,3 +32,10 @@ row you play left to right. See
 `magenta/magenta-rt-flyte/` is the live one: Magenta RealTime 2 streaming a continuous
 track you steer with text prompts while it plays. See
 [magenta/magenta-rt-flyte/README.md](magenta/magenta-rt-flyte/README.md).
+
+`ace-music/acemusic-flyte/` is ACE Music V1 Flash, which works differently from ACE-Step: a
+language model writes a plan for the song (tempo, key, length, its own rewrite of your
+caption) and then the music tokens, and a DiT and a decoder render them window by window.
+Give it a one-line description and tagged lyrics and it picks the length itself.
+`flyte run pipeline.py song` renders one take per seed into a report you can listen to. See
+[ace-music/acemusic-flyte/README.md](ace-music/acemusic-flyte/README.md).

@@ -149,7 +149,7 @@ def _rows(b: Board) -> list[list]:
     return [[s.title, float(s.seconds), s.prompt, s.vo, int(s.seed)] for s in b.shots]
 
 
-def _board(brand, logline, style, music, bpm, music_seed, voice, voice_style, ambience,
+def _board(brand, logline, style, music, bpm, music_seed, voice, voice_style, include_ltx, ambience,
            music_level, df) -> Board:
     rows = df.values.tolist() if hasattr(df, "values") else (df or [])
     shots = []
@@ -162,13 +162,13 @@ def _board(brand, logline, style, music, bpm, music_seed, voice, voice_style, am
     return Board(brand=brand or "Untitled", logline=logline or "", style=style or "",
                  music=music or "", shots=shots[:MAX_SHOTS], bpm=int(bpm or 0),
                  music_seed=int(music_seed or 7), voice=voice or "Ryan",
-                 voice_style=voice_style or "", ambience=float(ambience),
+                 voice_style=voice_style or "", ambience=float(ambience) if include_ltx else 0.0,
                  music_level=float(music_level))
 
 
 def _fields(b: Board) -> list:
     return [b.brand, b.logline, b.style, b.music, b.bpm, b.music_seed, b.voice, b.voice_style,
-            b.ambience, b.music_level, _rows(b)]
+            b.ambience > 0, b.ambience or 0.35, b.music_level, _rows(b)]
 
 
 def _plan_md(b: Board, last_json: str) -> str:
@@ -183,7 +183,7 @@ def _plan_md(b: Board, last_json: str) -> str:
     lines.append(f"- 🗣 voice: {'**re-voice** (~1 min)' if p['voice_new'] else 'cached'}")
     lines.append(f"- 🎵 music: {'**new take** (~1 min)' if p['music_new'] else 'cached'}")
     ltx_level = f"{b.ambience:.0%}" if b.ambience else "muted"
-    lines.append(f"- 🎚 mix: LTX shot audio **{ltx_level}** (remixed every run)")
+    lines.append(f"- 🎚 mix: LTX shot audio **{ltx_level}** · music **{b.music_level:.0%}**")
     for w in b.warnings():
         lines.append(f"- ⚠️ {w}")
     return "\n".join(lines)
@@ -249,7 +249,7 @@ def load_run(name: str):
 
     import flyte.remote as remote
 
-    keep_fields = [gr.update()] * 11
+    keep_fields = [gr.update()] * 12
     keep_media = [gr.update()] * (2 + 2 * MAX_SHOTS)
     name = (name or "").strip()
     if not name:
@@ -269,7 +269,7 @@ def write_click(brief, n_shots, seconds, last_json):
     """Generator: (status, link, *fields). Drafts a board with the LLM writer task."""
     import gradio as gr
 
-    keep = [gr.update()] * 11
+    keep = [gr.update()] * 12
     if not (brief or "").strip():
         yield ("⚠️ Type a master prompt first.", "", *keep)
         return
@@ -285,6 +285,7 @@ def write_click(brief, n_shots, seconds, last_json):
     out = run.outputs()
     text = out[0] if not isinstance(out, str) else out
     b = Board.from_json(str(text))
+    b.ambience = 0.0  # Older deployed writers return 0.35.
     yield (f"✅ Draft ready: **{b.brand}**, {len(b.shots)} shots. Edit anything, then Produce. "
            "Press Write again for a different draft.", link, *_fields(b))
 
@@ -305,9 +306,10 @@ def create_demo():
     import gradio as gr
 
     first = concept("kite")
-    with gr.Blocks(title="Commercial Studio") as demo:
-        gr.Markdown("# 🎬 Commercial Studio\nLTX-2.5 shots · ACE-Step music · Qwen3-TTS "
-                    "voiceover, mixed into one spot. Every button runs on Flyte.")
+    theme = gr.themes.Soft(primary_hue="teal", neutral_hue="slate")
+    with gr.Blocks(title="Commercial Studio", theme=theme) as demo:
+        gr.Markdown("# Commercial Studio")
+        gr.Markdown("## 1 · Start a storyboard")
         last = gr.State("")
         with gr.Row():
             brief = gr.Textbox(label="Master prompt: what's the commercial?", scale=5, lines=2,
@@ -318,14 +320,22 @@ def create_demo():
                 seconds = gr.Slider(10, 40, 24, step=1, label="Length (s)")
             write_btn = gr.Button("✍️ Write storyboard", variant="secondary", scale=1)
         with gr.Row():
-            pick = gr.Dropdown(list(CONCEPTS), value="kite", label="…or start from a concept", scale=2)
+            pick = gr.Dropdown(list(CONCEPTS), value="kite", label="Preset concept", scale=2)
             load_btn = gr.Button("Load concept", scale=1)
-            run_name = gr.Textbox(label="…or reopen a finished run", placeholder="r46hd4…", scale=2)
+            run_name = gr.Textbox(label="Finished Flyte run ID", placeholder="r46hd4…", scale=2)
             open_btn = gr.Button("Open run", scale=1)
+        gr.Markdown("## 2 · Edit storyboard")
         with gr.Row():
             brand = gr.Textbox(first.brand, label="Brand")
             logline = gr.Textbox(first.logline, label="Logline")
         style = gr.Textbox(first.style, label="Style bible (appended to every shot)", lines=2)
+        with gr.Group():
+            gr.Markdown("### Final audio mix")
+            with gr.Row():
+                include_ltx = gr.Checkbox(label="Include LTX-generated shot audio", value=False,
+                                          info="Leave off for voiceover and music only.")
+                ambience = gr.Slider(0.05, 1, 0.35, step=0.05, label="LTX level when enabled")
+                music_level = gr.Slider(0, 1, first.music_level, step=0.05, label="Music level")
         shots = gr.Dataframe(
             value=_rows(first), headers=COLS, datatype=["str", "number", "str", "str", "number"],
             col_count=(5, "fixed"), row_count=(len(first.shots), "dynamic"), interactive=True,
@@ -347,28 +357,26 @@ def create_demo():
                 bpm = gr.Number(first.bpm, precision=0, label="BPM (0 = auto)")
                 music_seed = gr.Number(first.music_seed, precision=0, label="Music seed")
                 music_btn = gr.Button("🎲 New music take")
-            with gr.Row():
-                ambience = gr.Slider(0, 1, first.ambience, step=0.05, label="LTX shot audio",
-                                     info="0 mutes generated shot sound in the final spot. Raw clips keep their audio.")
-                music_level = gr.Slider(0, 1, first.music_level, step=0.05, label="Music level")
+        gr.Markdown("## 3 · Review and produce")
         plan_md = gr.Markdown(_plan_md(first, ""))
         produce_btn = gr.Button("🎬 Produce", variant="primary")
         status = gr.Markdown()
         link = gr.HTML()
         with gr.Row():
-            final = gr.Video(label="The spot", scale=3)
-            bed = gr.Audio(label="Music bed", scale=2)
+            final = gr.Video(label="Final commercial", interactive=False, scale=3)
+            bed = gr.Audio(label="Music only", interactive=False, scale=2)
+        gr.Markdown("### Raw shots and voiceover\nRaw clips keep their original LTX audio even when muted in the final commercial.")
         slots = []
         for row in range(0, MAX_SHOTS, 4):
             with gr.Row():
                 for i in range(row, row + 4):
                     with gr.Column(min_width=200):
-                        v = gr.Video(visible=False, height=180)
-                        a = gr.Audio(visible=False)
+                        v = gr.Video(interactive=False, visible=False, height=180)
+                        a = gr.Audio(interactive=False, visible=False)
                         slots += [v, a]
 
         fields = [brand, logline, style, music, bpm, music_seed, voice, voice_style,
-                  ambience, music_level, shots]
+                  include_ltx, ambience, music_level, shots]
         media = [final, bed, *slots]
 
         write_btn.click(write_click, [brief, n_shots, seconds, last], [status, link, *fields]).then(
@@ -379,6 +387,8 @@ def create_demo():
             _plan_md_ui, [*fields, last], plan_md)
         music_btn.click(lambda: random.randint(1, 99_999), None, music_seed).then(
             _plan_md_ui, [*fields, last], plan_md)
+        for control in (include_ltx, ambience, music_level):
+            control.input(_plan_md_ui, [*fields, last], plan_md, show_progress="hidden")
         plan_btn.click(_plan_md_ui, [*fields, last], plan_md)
         produce_btn.click(produce_click, [*fields, last], [status, link, last, *media]).then(
             _plan_md_ui, [*fields, last], plan_md)

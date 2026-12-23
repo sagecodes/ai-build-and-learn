@@ -104,8 +104,7 @@ line changes and the voice task reruns, the unchanged lines come out identical.
 `audio_core.mix`, one ffmpeg graph:
 
 - **picture**: hard cuts, one timebase (stitched at 24 fps);
-- **LTX shot audio** is muted by default in the final spot. Raise the slider under
-  **Voice and music** to include generated sound (0.35 restores the previous level).
+- **LTX shot audio** is muted by default. In **Final audio mix**, check **Include LTX-generated shot audio** to enable it and adjust its level.
   Raw clips keep their audio. Changing this level alone reuses cached shots, music and voiceover.
 - **voiceover**: each line starts 0.35s into its shot, never on top of the previous
   line (a long line pushes the next one later; the report and studio flag spills);

@@ -1,0 +1,11 @@
+# Host-side venv for every Qwen4 demo. Heavy deps (vllm, torch, trl) live in the Flyte images.
+flyte==2.2.1
+flyteplugins-vllm==2.2.1
+# 0.11 breaks flyte 2.2.1 runs ('Headers' not callable).
+connectrpc==0.10.*
+# config.py files build a pod template with it
+kubernetes==37.0.1
+huggingface-hub==2.4.0
+openai==2.31.0
+httpx==0.28.1
+gradio==5.42.0

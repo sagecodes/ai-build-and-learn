@@ -1,0 +1,17 @@
+# systemd user unit: keeps the phone relay running across reboots.
+#   cp flyte-phone-proxy.service ~/.config/systemd/user/
+#   (edit the paths, --bind and --host below for your machine)
+#   systemctl --user daemon-reload && systemctl --user enable --now flyte-phone-proxy
+#   sudo loginctl enable-linger $USER     # start at boot without logging in
+[Unit]
+Description=Flyte devbox UI + reports relay for phones on the tailnet
+After=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/uv run %h/path/to/dgx-spark-flyte/phone/phone_proxy.py --bind <spark-tailscale-ip> --host <spark-magicdns-name>
+# Tailscale may not have its address yet at boot; keep retrying until the bind works
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

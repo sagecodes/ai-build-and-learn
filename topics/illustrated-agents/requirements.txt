@@ -1,0 +1,20 @@
+flyte==2.2.1
+# 0.11 breaks flyte 2.2.1 runs ('Headers' not callable).
+connectrpc==0.10.*
+# keep in step with AGENT_PINS in config.py
+openai==2.31.0
+httpx==0.28.1
+numpy==2.4.6
+matplotlib==3.11.2
+pillow==12.1.0
+pyarrow==22.0.0
+huggingface-hub==2.4.0
+mcp==1.26.0
+# config.py builds a pod template with it
+kubernetes==37.0.1
+# chapters 2 and 9 (CPU models); keep in step with torch_image in config.py
+torch==2.14.1
+transformers==5.22.1
+tokenizers==0.23.3
+safetensors==0.8.0
+scikit-image==0.26.0
