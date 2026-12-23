@@ -41,7 +41,9 @@ MODEL = GEMMA_4_31B if os.environ.get("GEMMA_VARIANT") == "31b" else GEMMA_4_26B
 
 # vLLM budgets `util * total` GPU memory and refuses to start unless that much is
 # free. On the Spark's unified memory the OS holds ~20Gi of the 119.7Gi pool, so
-# anything above ~0.83 can never be satisfied.
-GPU_MEMORY_UTILIZATION = os.environ.get("GEMMA_GPU_MEM_UTIL", "0.75")
+# anything above ~0.83 can never be satisfied. Page cache counts against it too
+# (CUDA can't reclaim it on GB10): on 2026-12-16 only 85GiB was free, so 0.75
+# (89.8GiB) crashlooped. 0.65 = 77.8GiB still leaves ~27GiB of KV cache.
+GPU_MEMORY_UTILIZATION = os.environ.get("GEMMA_GPU_MEM_UTIL", "0.65")
 
 CHAT_APP_NAME = "gemma4-chat-ui"

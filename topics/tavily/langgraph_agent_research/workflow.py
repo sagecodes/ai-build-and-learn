@@ -32,7 +32,7 @@ logging.getLogger("graph").setLevel(logging.INFO)
 logging.getLogger("tools.search").setLevel(logging.INFO)
 
 env = base_env
-MODEL = "gpt-4.1-nano"
+MODEL = "gpt-5.4-nano"
 
 
 def md_to_html(text: str) -> str:

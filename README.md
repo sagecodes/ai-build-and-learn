@@ -2,9 +2,9 @@
 
 Welcome to AI Build & Learn, a weekly AI engineering stream where we pick a new topic and learn by building together.
 
-> **Up next: World Models with DreamerV3** (2026-09-04)
-> An intro to world models: DreamerV3 learns a compact model of its environment and trains a policy inside imagined rollouts. Lightweight and RL-connected.
-> [RSVP](https://luma.com/dc8ln5hh) | [Join the Slack](https://slack.flyte.org/)
+> **Up next: Decision Models with Jev, Clef, Nemotron & More** (2027-01-08)
+> Models that make decisions instead of generating text: typed questions in, a probability for each option out. A look at Jev and open-weight versions like Cloudflare's Clef, NVIDIA Nemotron 3.5 Decision, and more.
+> [Join the Slack](https://slack.flyte.org/)
 
 ## Upcoming:
 
@@ -18,33 +18,13 @@ Welcome to AI Build & Learn, a weekly AI engineering stream where we pick a new 
 <tbody>
 <tr><td>
       <div style="padding: 8px 0;">
-        <div style="font-size: 16px; line-height: 1.3; margin-bottom: 6px;"><strong>World Models with DreamerV3</strong></div>
-        <div style="color: #666; font-size: 13px; margin-bottom: 4px;">2026-09-04</div>
+        <div style="font-size: 16px; line-height: 1.3; margin-bottom: 6px;"><strong>Decision Models with Jev, Clef, Nemotron &amp; More</strong></div>
+        <div style="color: #666; font-size: 13px; margin-bottom: 4px;">2027-01-08</div>
         <div style="font-size: 13px; color: #666;">
-          <a href="topics/dreamerv3">code</a> • <a href="https://luma.com/dc8ln5hh">register</a>
+          <a href="topics/decision-models">code</a>
         </div>
       </div>
-    </td><td><div style="padding: 8px 0; line-height: 1.5;">An intro to world models: DreamerV3 learns a compact model of its environment and trains a policy inside imagined rollouts. Lightweight and RL-connected.
-</div></td></tr>
-<tr><td>
-      <div style="padding: 8px 0;">
-        <div style="font-size: 16px; line-height: 1.3; margin-bottom: 6px;"><strong>World Models with NVIDIA Cosmos: Physical AI</strong></div>
-        <div style="color: #666; font-size: 13px; margin-bottom: 4px;">2026-09-11</div>
-        <div style="font-size: 13px; color: #666;">
-          <a href="topics/cosmos">code</a> • <a href="https://luma.com/7es4ml9o">register</a>
-        </div>
-      </div>
-    </td><td><div style="padding: 8px 0; line-height: 1.5;">NVIDIA Cosmos, an open world foundation model for physical AI: generative world simulation and action-conditioned rollouts, runnable locally on a DGX Spark.
-</div></td></tr>
-<tr><td>
-      <div style="padding: 8px 0;">
-        <div style="font-size: 16px; line-height: 1.3; margin-bottom: 6px;"><strong>World Models with V-JEPA 2: Latent-Space Prediction &amp; Planning</strong></div>
-        <div style="color: #666; font-size: 13px; margin-bottom: 4px;">2026-09-18</div>
-        <div style="font-size: 13px; color: #666;">
-          <a href="topics/v-jepa">code</a> • <a href="https://luma.com/dzg57rrj">register</a>
-        </div>
-      </div>
-    </td><td><div style="padding: 8px 0; line-height: 1.5;">A different take on world models: V-JEPA 2 predicts in representation space instead of pixels. Self-supervised video understanding and latent planning, runs on a DGX Spark.
+    </td><td><div style="padding: 8px 0; line-height: 1.5;">Models that make decisions instead of generating text: typed questions in, a probability for each option out. A look at Jev and open-weight versions like Cloudflare's Clef, NVIDIA Nemotron 3.5 Decision, and more.
 </div></td></tr>
 </tbody>
 </table>
@@ -59,6 +39,36 @@ Welcome to AI Build & Learn, a weekly AI engineering stream where we pick a new 
 </tr>
 </thead>
 <tbody>
+<tr><td>
+      <div style="padding: 8px 0;">
+        <div style="font-size: 16px; line-height: 1.3; margin-bottom: 6px;"><strong>World Models with V-JEPA 2: Latent-Space Prediction &amp; Planning</strong></div>
+        <div style="color: #666; font-size: 13px; margin-bottom: 4px;">2026-09-18</div>
+        <div style="font-size: 13px; color: #666;">
+          <a href="topics/v-jepa">code</a> • <a href="https://www.youtube.com/watch?v=79jnjJpeQN8">watch</a>
+        </div>
+      </div>
+    </td><td><div style="padding: 8px 0; line-height: 1.5;">A different take on world models: V-JEPA 2 predicts in representation space instead of pixels. Self-supervised video understanding and latent planning, runs on a DGX Spark.
+</div></td></tr>
+<tr><td>
+      <div style="padding: 8px 0;">
+        <div style="font-size: 16px; line-height: 1.3; margin-bottom: 6px;"><strong>World Models with NVIDIA Cosmos: Physical AI</strong></div>
+        <div style="color: #666; font-size: 13px; margin-bottom: 4px;">2026-09-11</div>
+        <div style="font-size: 13px; color: #666;">
+          <a href="topics/cosmos">code</a> • <a href="https://www.youtube.com/watch?v=TECmtXjUpCE">watch</a>
+        </div>
+      </div>
+    </td><td><div style="padding: 8px 0; line-height: 1.5;">NVIDIA Cosmos, an open world foundation model for physical AI: generative world simulation and action-conditioned rollouts, runnable locally on a DGX Spark.
+</div></td></tr>
+<tr><td>
+      <div style="padding: 8px 0;">
+        <div style="font-size: 16px; line-height: 1.3; margin-bottom: 6px;"><strong>World Models with DreamerV3</strong></div>
+        <div style="color: #666; font-size: 13px; margin-bottom: 4px;">2026-09-04</div>
+        <div style="font-size: 13px; color: #666;">
+          <a href="topics/dreamerv3">code</a> • <a href="https://www.youtube.com/watch?v=CErxOJIUc-w">watch</a>
+        </div>
+      </div>
+    </td><td><div style="padding: 8px 0; line-height: 1.5;">An intro to world models: DreamerV3 learns a compact model of its environment and trains a policy inside imagined rollouts. Lightweight and RL-connected.
+</div></td></tr>
 <tr><td>
       <div style="padding: 8px 0;">
         <div style="font-size: 16px; line-height: 1.3; margin-bottom: 6px;"><strong>Reinforcement Learning in NVIDIA Isaac Sim: Physical AI &amp; Sim-to-Real</strong></div>

@@ -48,7 +48,7 @@ def build_research_subgraph(
     openai_api_key: str,
     tavily_api_key: str,
     max_searches: int = 3,
-    model: str = "gpt-4.1-nano",
+    model: str = "gpt-5.4-nano",
 ):
     """Build a ReAct research agent that uses Tavily search."""
     web_search = create_search_tool(tavily_api_key)
@@ -101,7 +101,7 @@ def build_pipeline_graph(
     openai_api_key: str,
     tavily_api_key: str,
     research_task,
-    model: str = "gpt-4.1-nano",
+    model: str = "gpt-5.4-nano",
 ):
     """
     Build the research pipeline graph.

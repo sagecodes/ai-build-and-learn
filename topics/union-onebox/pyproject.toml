@@ -1,0 +1,12 @@
+[project]
+name = "union-onebox"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "flyte>=2.17.2",
+    "flyteplugins-union>=0.26.2",
+    "flyteplugins-vllm>=2.17.2",
+    "gradio>=6.34.0",
+    "kubernetes>=37.0.3",
+    "openai>=3.74.1",
+]

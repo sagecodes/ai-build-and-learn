@@ -1,0 +1,6 @@
+# This directory IS the Flyte source root: anything here is swept into the code bundle.
+out/
+*.wav
+*.ogg
+.venv/
+__pycache__/
