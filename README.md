@@ -4,7 +4,7 @@ Welcome to AI Build & Learn, a weekly AI engineering stream where we pick a new 
 
 > **Up next: Decision Models with Jev, Clef, Nemotron & More** (2027-01-08)
 > Models that make decisions instead of generating text: typed questions in, a probability for each option out. A look at Jev and open-weight versions like Cloudflare's Clef, NVIDIA Nemotron 3.5 Decision, and more.
-> [Join the Slack](https://slack.flyte.org/)
+> [RSVP](https://luma.com/grr88zg3) | [Join the Slack](https://slack.flyte.org/)
 
 ## Upcoming:
 
@@ -21,7 +21,7 @@ Welcome to AI Build & Learn, a weekly AI engineering stream where we pick a new 
         <div style="font-size: 16px; line-height: 1.3; margin-bottom: 6px;"><strong>Decision Models with Jev, Clef, Nemotron &amp; More</strong></div>
         <div style="color: #666; font-size: 13px; margin-bottom: 4px;">2027-01-08</div>
         <div style="font-size: 13px; color: #666;">
-          <a href="topics/decision-models">code</a>
+          <a href="topics/decision-models">code</a> • <a href="https://luma.com/grr88zg3">register</a>
         </div>
       </div>
     </td><td><div style="padding: 8px 0; line-height: 1.5;">Models that make decisions instead of generating text: typed questions in, a probability for each option out. A look at Jev and open-weight versions like Cloudflare's Clef, NVIDIA Nemotron 3.5 Decision, and more.
